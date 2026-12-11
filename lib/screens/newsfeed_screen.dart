@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../widgets/post_card.dart';
+import 'detail_screen.dart';
 
 class NewsFeedScreen extends StatelessWidget {
   const NewsFeedScreen({super.key});
@@ -98,23 +99,52 @@ class NewsFeedScreen extends StatelessWidget {
     },
   ];
 
+
   @override
   Widget build(BuildContext context) {
-    return ListView.builder(
+  return ListView.builder(
       itemCount: posts.length,
       itemBuilder: (context, index) {
         final post = posts[index];
-        final imageUrl = post['imageUrl'] as String;
-        final avatarUrl = post['profileImageUrl'] as String;
+
+        final userName = post['userName'] as String;
+        final postContent = post['postContent'] as String;
+        final date = post['date'] as String;
+        final likes = post['likes'] as int;
+        final hasImage = post['hasImage'] as bool;
+
+        final imageUrl =
+          (post['imageUrl'] as String?) ?? '';
+
+        final avatarUrl =
+          (post['profileImageUrl'] as String?) ?? '';
 
         return PostCard(
-          userName: post['userName'] as String,
-          postContent: post['postContent'] as String,
-          numOfLikes: post['likes'] as int,
-          date: post['date'] as String,
-          hasImage: post['hasImage'] as bool,
+          userName: userName,
+          postContent: postContent,
+          numOfLikes: likes,
+          date: date,
+          hasImage: hasImage,
           imageUrl: imageUrl.isEmpty ? null : imageUrl,
-          profileImageUrl: avatarUrl.isEmpty ? null : avatarUrl,
+          profileImageUrl:
+            avatarUrl.isEmpty ? null : avatarUrl,
+
+          // OPEN DETAIL SCREEN WHEN POST IS CLICKED
+          onTap: () {
+            Navigator.push(
+              context,
+              MaterialPageRoute(
+                builder: (context) => DetailScreen(
+                  userName: userName,
+                  postContent: postContent,
+                  date: date,
+                  numOfLikes: likes,
+                  imageUrl: hasImage ? imageUrl : '',
+                  profileImageUrl: avatarUrl,
+                ),
+              ),
+            );
+          },
         );
       },
     );

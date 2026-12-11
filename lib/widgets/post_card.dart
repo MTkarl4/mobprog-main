@@ -10,6 +10,7 @@ class PostCard extends StatefulWidget {
   final bool hasImage;
   final String? imageUrl;
   final String? profileImageUrl;
+  final VoidCallback? onTap;
 
   const PostCard({
     super.key,
@@ -20,6 +21,7 @@ class PostCard extends StatefulWidget {
     this.hasImage = false,
     this.imageUrl,
     this.profileImageUrl,
+    this.onTap,
   });
 
   @override
@@ -108,7 +110,9 @@ class _PostCardState extends State<PostCard> {
 
   @override
   Widget build(BuildContext context) {
-    return Card(
+    return GestureDetector(
+      onTap: widget.onTap,
+      child: Card(
       margin: EdgeInsets.symmetric(horizontal: 12.w, vertical: 8.h),
       elevation: 2,
       shape: RoundedRectangleBorder(
@@ -251,6 +255,7 @@ class _PostCardState extends State<PostCard> {
           ],
         ),
       ),
-    );
+    ),
+  );
   }
 }

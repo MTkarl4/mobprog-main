@@ -6,6 +6,7 @@ import '../widgets/custom_button.dart';
 import '../widgets/custom_info.dart';
 import '../widgets/custom_text.dart';
 import '../widgets/post_card.dart';
+import 'detail_screen.dart';
 
 class ProfileScreen extends StatefulWidget {
   const ProfileScreen({super.key});
@@ -193,64 +194,125 @@ class _ProfileScreenState extends State<ProfileScreen> {
     return ListView(
       padding: EdgeInsets.only(top: 8.h, bottom: 12.h),
       children: [
+
         PostCard(
           userName: profileName,
-          postContent: 'Kamusta! Working on my Mobile Programming project.',
+          postContent:
+              'Kamusta! Working on my Mobile Programming project.',
           numOfLikes: 100,
           date: 'Today',
           hasImage: true,
           imageUrl: 'https://picsum.photos/id/237/600/400',
           profileImageUrl: profileImageUrl,
+
+          onTap: () {
+            Navigator.push(
+              context,
+              MaterialPageRoute(
+                builder: (context) => DetailScreen(
+                  userName: profileName,
+                  postContent:
+                      'Kamusta! Working on my Mobile Programming project.',
+                  numOfLikes: 100,
+                  date: 'Today',
+                  imageUrl:
+                      'https://picsum.photos/id/237/600/400',
+                  profileImageUrl: profileImageUrl,
+                ),
+              ),
+            );
+          },
         ),
+
         PostCard(
           userName: profileName,
-          postContent: 'Exploring Flutter network images and custom widgets!',
+          postContent:
+              'Exploring Flutter network images and custom widgets!',
           numOfLikes: 100,
           date: 'Yesterday',
           hasImage: true,
           imageUrl: 'https://picsum.photos/id/1011/600/400',
           profileImageUrl: profileImageUrl,
+
+          onTap: () {
+            Navigator.push(
+              context,
+              MaterialPageRoute(
+                builder: (context) => DetailScreen(
+                  userName: profileName,
+                  postContent:
+                      'Exploring Flutter network images and custom widgets!',
+                  numOfLikes: 100,
+                  date: 'Yesterday',
+                  imageUrl:
+                      'https://picsum.photos/id/1011/600/400',
+                  profileImageUrl: profileImageUrl,
+                ),
+              ),
+            );
+          },
         ),
+
         PostCard(
           userName: profileName,
-          postContent: 'Testing local asset image in PostCard.',
+          postContent:
+              'Testing local asset image in PostCard.',
           numOfLikes: 100,
           date: 'October 11',
           hasImage: true,
           imageUrl: 'asset/images/meprofile.jpg',
           profileImageUrl: profileImageUrl,
+
+          onTap: () {
+            Navigator.push(
+              context,
+              MaterialPageRoute(
+                builder: (context) => DetailScreen(
+                  userName: profileName,
+                  postContent:
+                      'Testing local asset image in PostCard.',
+                  numOfLikes: 100,
+                  date: 'October 11',
+                  imageUrl: 'asset/images/meprofile.jpg',
+                  profileImageUrl: profileImageUrl,
+                ),
+              ),
+            );
+          },
         ),
+
       ],
     );
   }
+
 
   // About information follows the professor's CustomInformation pattern.
   Widget _about() {
     return ListView(
       padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 10.h),
       children: const [
-        CustomInformation(
+        AboutInformation(
           name: 'Works',
           post: 'Student',
           description: 'Learning and building mobile applications.',
           icon: Icons.work_outline,
         ),
         Divider(),
-        CustomInformation(
+        AboutInformation(
           name: 'Graduated',
           post: 'National University',
           description: 'BSIT Student',
           icon: Icons.school,
         ),
         Divider(),
-        CustomInformation(
+        AboutInformation(
           name: 'Location',
           post: 'Philippines',
           description: 'Based in the Philippines.',
           icon: Icons.location_on,
         ),
         Divider(),
-        CustomInformation(
+        AboutInformation(
           name: 'Interests',
           post: 'Flutter and Mobile App Development',
           description: 'Interested in UI design and reusable widgets.',

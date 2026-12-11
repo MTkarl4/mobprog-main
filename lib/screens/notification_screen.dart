@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import '../widgets/custom_info.dart';
+import 'detail_screen.dart';
 
 class NotificationScreen extends StatelessWidget {
   const NotificationScreen({super.key});
@@ -156,21 +158,53 @@ class NotificationScreen extends StatelessWidget {
     );
   }
 
+
   @override
   Widget build(BuildContext context) {
     return ListView.separated(
+      padding: const EdgeInsets.symmetric(vertical: 8),
       itemCount: notifications.length,
       separatorBuilder: (_, __) => const Divider(height: 1),
+
       itemBuilder: (context, index) {
         final item = notifications[index];
-        return ListTile(
-          leading: _notificationAvatar(item['image'] ?? ''),
-          title: Text(
-            item['name'] ?? '',
-            style: const TextStyle(fontWeight: FontWeight.bold),
-          ),
-          subtitle: Text('${item['post']} • ${item['message']}'),
-          trailing: const Icon(Icons.more_horiz, color: Colors.grey),
+
+        final name = item['name'] ?? 'Unknown';
+        final post = item['post'] ?? 'Post';
+        final description = item['message'] ?? '';
+
+        final profileImageUrl = item['image'] ?? '';
+
+        final date = item['date'] ?? 'Today';
+
+        final numOfLikes =
+            int.tryParse(item['numOfLikes'] ?? '') ?? 0;
+
+        final postImageUrl = item['postImage'] ?? '';
+
+        return CustomInformation(
+          name: name,
+          post: post,
+          description: description,
+          date: date,
+          profileImageUrl: profileImageUrl,
+
+          // CLICK NOTIFICATION TO OPEN DETAIL SCREEN
+          onTap: () {
+            Navigator.push(
+              context,
+              MaterialPageRoute(
+                builder: (context) => DetailScreen(
+                  userName: name,
+                  postContent: description,
+                  date: date,
+                  numOfLikes: numOfLikes,
+                  imageUrl: postImageUrl,
+                  profileImageUrl: profileImageUrl,
+                ),
+              ),
+            );
+          },
         );
       },
     );
